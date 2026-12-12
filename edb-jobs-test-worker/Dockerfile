@@ -33,7 +33,8 @@ WORKDIR /app/go-edb-jobs-test-worker
 RUN go mod tidy
 
 # build statically so runs without dependencies
-RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=${BUILD_PROCS} GOOS=linux go build --tags "fts5" -o edb-jobs-test-worker
+RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=${BUILD_PROCS} GOOS=linux \
+    go build --tags "fts5" --tags="go_json" --ldflags="-s -w" -o edb-jobs-test-worker
 
 # move app into smaller alpine image
 FROM debian:trixie-slim AS release-stage

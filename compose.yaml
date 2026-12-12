@@ -11,6 +11,7 @@ services:
       ssh:
         - default
       dockerfile: edb-jobs-service/Dockerfile
+    mem_limit: 256m
     environment:
       - APP_ENV=production
     env_file:
@@ -35,6 +36,7 @@ services:
       ssh:
         - default
       dockerfile: edb-jobs-test-worker/Dockerfile
+    mem_limit: 512m
     environment:
       - APP_ENV=production
     env_file:
@@ -59,6 +61,7 @@ services:
       ssh:
         - default
       dockerfile: edb-jobs-crispr-worker/Dockerfile
+    mem_limit: 512m
     environment:
       - APP_ENV=production
     env_file:
